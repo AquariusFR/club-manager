@@ -1,6 +1,6 @@
 # RCBA API PHP
 
-API REST PHP sans Composer et sans base de données.
+API REST PHP sans Composer.
 
 ## Installation
 
@@ -33,7 +33,7 @@ Exemples :
 `GET /api/public/teams/12/players/12345678`
 -> `/api/public/players.php`
 
-Le routeur transmet les paramètres à `handle($method, $params)`.
+Le routeur transmet les paramètres à `handle($method, $params, $route)`.
 
 ## Ajouter une ressource
 
@@ -62,8 +62,16 @@ valeur pour l'authentification et l'API.
 
 ## Important
 
-POST, PUT et DELETE sont simulés dans cette première version.
-Les données sont recréées à chaque requête depuis `public/data.php`.
+Les routes `/api/club/...` sont protégées par JWT. Les routes suivantes écrivent
+en base de données avec des requêtes préparées :
 
-Lorsque PostgreSQL sera ajouté, la couche de données pourra être remplacée
-sans changer le mécanisme de routage.
+- `POST /api/club/players` crée un joueur avec `first_name`, `last_name` et
+  `position` (facultatifs : `licence`, `birth_date`).
+- `POST /api/club/players/{playerId}/categories/{categoryId}` affecte un joueur
+  à une catégorie.
+- `POST /api/club/players/{playerId}/teams/{teamId}` affecte un joueur à une
+  équipe.
+
+Exécuter les scripts SQL numérotés du dossier `../database/` dans l’ordre. Le
+transfert des anciennes affectations d’équipe est effectué avant la suppression
+de `players.team_id`.

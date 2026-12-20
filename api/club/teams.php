@@ -3,9 +3,23 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/data.php';
+require_once __DIR__ . '/assignPlayer.php';
 
-function handle(string $method, array $params): void
+function handle(string $method, array $params, string $route = ''): void
 {
+    $segments = explode('/', trim($route, '/'));
+
+    if (
+        $method === 'POST'
+        && count($segments) === 5
+        && $segments[0] === 'club'
+        && $segments[1] === 'players'
+        && $segments[2] !== ''
+        && $segments[3] === 'teams'
+        && $segments[4] !== ''
+    ) {
+        assign_player('team', $params);
+    }
 
     switch ($method) {
         case 'GET':
